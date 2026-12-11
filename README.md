@@ -1,5 +1,7 @@
 # Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet L-Functions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092990.svg)](https://doi.org/10.5281/zenodo.25092990)
+
 **Author:** Gaurang Kumar (`hapybeing`)
 
 **Target:** Conjecture 1.5 and Section 1.1 open growth-rate question of A. Sheth and W. Voo, *Super-positivity via Dirichlet theta functions* ([arXiv:2611.12152](https://arxiv.org/abs/2611.12152), November 2026).
@@ -22,3 +24,7 @@
 pip install numpy mpmath
 python3 verify_sheth_voo_conjecture.py
 ```
+
+## Citation
+
+> Kumar, G. (2026). *Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet L-Functions* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25092990

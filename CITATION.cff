@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification code, please cite it as below."
+title: "Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet L-Functions"
+authors:
+  - family-names: Kumar
+    given-names: Gaurang
+date-released: 2026-12-11
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/hapybeing/sheth-voo-conjecture-1-5-proof"

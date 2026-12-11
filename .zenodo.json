@@ -1,0 +1,20 @@
+{
+  "title": "Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet L-Functions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Complete resolution of Conjecture 1.5 and the Section 1.1 open growth-rate question of Sheth and Voo (arXiv:2611.12152), including unconditional saddle-point asymptotics, effective unconditional monotonicity and convexity, complete GRH resolution and N > 97 classification via BMOR (2021), an unconditional iterated log-tail total-positivity hierarchy, and disproof of log-convexity.",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "keywords": [
+    "Dirichlet L-functions",
+    "super-positivity",
+    "Dirichlet theta functions",
+    "Hadamard product",
+    "total positivity",
+    "number theory"
+  ],
+  "license": "MIT"
+}

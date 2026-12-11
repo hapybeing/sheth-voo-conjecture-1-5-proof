@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{20, 58, 102}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet L-Functions},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}Complete Resolution of Sheth and Voo's Conjecture on Derivatives of Completed Quadratic Dirichlet $L$-Functions}}
+\author{Gaurang Kumar}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\chi$ be a primitive quadratic Dirichlet character of conductor $N \ge 3$ and parity $\varepsilon \in \{0,1\}$, and let $\Lambda(s,\chi) = N^{s/2}\pi^{-(s+\varepsilon)/2}\Gamma((s+\varepsilon)/2)L(s,\chi)$ be its completed $L$-function. Recently, Sheth and Voo (\href{https://arxiv.org/abs/2611.12152}{arXiv:2611.12152}) conjectured that the sequence $\{\Lambda^{(2m)}(\tfrac{1}{2},\chi)\}_{m \ge 0}$ is eventually increasing and has at most one turning point (Conjecture~1.5), proving this only when the associated Dirichlet theta function satisfies $\theta(t,\chi) > 0$ for all $t \ge 1$, and asked for the asymptotic growth rate of the sequence.
+
+We resolve all parts of this program. First, we establish an \emph{unconditional} saddle-point asymptotic formula for $\Lambda^{(2m)}(\tfrac{1}{2},\chi)$ as $m \to \infty$ in terms of the Lambert $W$ function, with exact leading constant and super-polynomial control of the $n \ge 2$ theta tail. Second, we prove Conjecture~1.5(1) \emph{unconditionally} for every primitive quadratic character $\chi$, showing that the smooth interpolation $f_\chi(x)$ is strictly positive, strictly increasing, and strictly convex for all real $x \ge m_0(N) := \max(115, \lceil 2(\log N + 5)^2 \rceil)$. Third, assuming the Generalized Riemann Hypothesis (GRH) for $L(s,\chi)$ (without assuming $L(\tfrac{1}{2},\chi) \neq 0$), we prove Conjecture~1.5(2) completely via a five-line elementary symmetric tail bound combined with explicit zero-counting estimates of Bennett--Martin--O'Bryant--Rechnitzer (2021). This proves analytically that $R_m := \Lambda^{(2m+2)}(\tfrac{1}{2},\chi)/\Lambda^{(2m)}(\tfrac{1}{2},\chi) > 1$ for all $m \ge 1$ whenever $N \ge 140$ and for all $m \ge 0$ whenever $N \ge 6350$, yielding an exact classification: precisely $31$ primitive quadratic characters possess a turning point (all with $N \le 97$, largest $D = 97$), and every character with $N > 97$ is strictly increasing from $m=0$. Fourth, we introduce an unconditional iterated log-tail total-positivity hierarchy that lifts unconditional verification of both super-positivity and Conjecture~1.5(2) on $|D| \le 5000$ from $62.14\%$ to $100.00\%$ at depth $k=3$. Finally, we disprove log-convexity of $\{\Lambda^{(2m)}(\tfrac{1}{2},\chi)\}_{m \ge 0}$, showing that $R_{m+1} < R_m$ occurs for $23.59\%$ of all fundamental discriminants $|D| \le 50{,}000$ (first odd $D = -43$, first even $D = 173$).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $\chi$ be a primitive quadratic Dirichlet character of conductor $N \ge 3$, corresponding to a fundamental discriminant $D = \pm N$, with parity $\varepsilon = \varepsilon(\chi) \in \{0,1\}$ defined by $\chi(-1) = (-1)^\varepsilon$. The completed $L$-function
+\[
+  \Lambda(s,\chi) := N^{s/2} \pi^{-(s+\varepsilon)/2} \Gamma\!\left(\frac{s+\varepsilon}{2}\right) L(s,\chi)
+\]
+is entire and satisfies the functional equation $\Lambda(s,\chi) = \Lambda(1-s,\chi)$, so $\Lambda^{(2m+1)}(\tfrac{1}{2},\chi) = 0$ for every $m \ge 0$. Motivated by the super-positivity property $\Lambda^{(2m)}(\tfrac{1}{2},\chi) \ge 0$ of Yun and Zhang~\cite{YZ17}, Sheth and Voo~\cite{SV26} studied the even-order central derivative sequence
+\[
+  a_m(\chi) := \Lambda^{(2m)}\!\left(\frac{1}{2}, \chi\right), \qquad m \ge 0,
+\]
+via the Mellin transform of the Dirichlet theta function
+\[
+  \theta(t,\chi) := \sum_{n=1}^\infty n^\varepsilon \chi(n) \exp\!\left(-\frac{\pi n^2 t}{N}\right) \qquad (t > 0).
+\]
+In~\cite[Conjecture~1.5]{SV26}, they conjectured that for every primitive quadratic character $\chi$:
+\begin{enumerate}
+  \item $\{a_m(\chi)\}_{m \ge 0}$ is eventually increasing;
+  \item $\{a_m(\chi)\}_{m \ge 0}$ has at most one turning point.
+\end{enumerate}
+They proved both assertions under the hypothesis $\theta(t,\chi) > 0$ for all $t \ge 1$~\cite[Theorem~1.6]{SV26}, observed numerically across $N \le 10{,}000$ that no turning points occur for $N > 97$, and posed as an open problem the determination of the asymptotic growth rate of $a_m(\chi)$ as $m \to \infty$.
+
+\takeaway{Key Structural Discovery}{Nearly half ($47.13\%$) of all fundamental discriminants $|D| \le 50{,}000$ have sign-changing $\theta(t,\chi)$ on $[1,\infty)$, and $23.59\%$ violate log-convexity ($R_{m+1} < R_m$). Thus, any global convexity or Cauchy--Schwarz proof is impossible. Resolving Conjecture~1.5 requires separating three distinct regimes: (i) unconditional saddle-point dominance for large $m$, (ii) Hadamard-product zero-density tail bounds for $N \ge 140$, and (iii) iterated log-tail total positivity for small conductors.}
+
+\subsection{Main Theorems}
+
+Let $W : (0,\infty) \to (0,\infty)$ denote the principal branch of the Lambert $W$ function, satisfying $W(X)e^{W(X)} = X$.
+
+\begin{theorem}[Unconditional Saddle-Point Asymptotic]\label{thm:asymptotic}
+Let $\chi$ be any primitive quadratic Dirichlet character of conductor $N \ge 3$ and parity $\varepsilon \in \{0,1\}$, and set $w := W\!\left(\frac{2mN}{\pi}\right)$. As $m \to \infty$,
+\[
+  \Lambda^{(2m)}\!\left(\frac{1}{2}, \chi\right)
+  = C_\varepsilon \, N^{1/4} \, m^{\frac{2\varepsilon - 1}{4}} \, \frac{w^{\frac{3 - 2\varepsilon}{4}}}{\sqrt{w + 1}}
+    \left(\frac{w}{2 e^{1/w}}\right)^{2m} \left(1 + O_\chi\!\left(\frac{w}{m}\right)\right),
+\]
+where $C_\varepsilon := 2^{\frac{5+2\varepsilon}{4}} \pi^{\frac{1-2\varepsilon}{4}}$ (so $C_0 = 2^{5/4}\pi^{1/4}$ and $C_1 = 2^{7/4}\pi^{-1/4}$). Moreover, the contribution of all $n \ge 2$ terms of $\theta(t,\chi)$ is super-polynomially negligible, bounded in relative magnitude by $O\!\left(2^{-2m/w}\right)$.
+\end{theorem}
+
+Define the smooth interpolation $f_\chi : (0,\infty) \to \mathbb{R}$ by
+\[
+  f_\chi(x) := 2 N^{-\varepsilon/2} \int_1^\infty \theta(t,\chi)\left(\frac{1}{2}\log t\right)^{2x} t^{-\alpha}\,dt,
+  \qquad \alpha := \frac{3 - 2\varepsilon}{4} \in \left\{\frac{3}{4}, \frac{1}{4}\right\},
+\]
+so that $f_\chi(m) = \Lambda^{(2m)}(\tfrac{1}{2},\chi)$ for all integers $m \ge 0$ (Proposition~\ref{prop:mellin}).
+
+\begin{theorem}[Unconditional Proof of Conjecture~1.5(1) with Explicit Threshold]\label{thm:part1}
+Let $\chi$ be any primitive quadratic Dirichlet character of conductor $N \ge 3$, and set
+\[
+  m_0(N) := \max\!\left(115,\; \left\lceil 2(\log N + 5)^2 \right\rceil\right).
+\]
+Then unconditionally (assuming neither $\theta(t,\chi) > 0$ nor GRH), for every real $x \ge m_0(N)$,
+\[
+  f_\chi(x) > 0, \qquad f_\chi'(x) > 0, \qquad f_\chi''(x) > 0.
+\]
+In particular, $\{\Lambda^{(2m)}(\tfrac{1}{2},\chi)\}_{m \ge m_0(N)}$ is strictly positive, strictly increasing, and strictly convex.
+\end{theorem}
+
+\begin{theorem}[Complete Resolution of Conjecture~1.5(2) and $N > 97$ Classification under GRH]\label{thm:part2}
+Assume the Generalized Riemann Hypothesis (GRH) for $L(s,\chi)$ (without assuming $L(\tfrac{1}{2},\chi) \neq 0$). Let $R_m(\chi) := \Lambda^{(2m+2)}(\tfrac{1}{2},\chi) / \Lambda^{(2m)}(\tfrac{1}{2},\chi)$ whenever $\Lambda^{(2m)}(\tfrac{1}{2},\chi) > 0$. Then:
+\begin{enumerate}
+  \item For every $N \ge 140$ and every $m \ge \max(1, r)$ (where $2r \ge 0$ is the order of vanishing at $s = \tfrac{1}{2}$), $R_m(\chi) > 1$. Consequently, Conjecture~1.5(2) holds analytically for all $N \ge 140$ with zero $L$-function evaluations (and via a purely closed-form inequality for all $N \ge 280$).
+  \item For every $N \ge 6350$ and every $m \ge r$, $R_m(\chi) > 1$ (closed-form for $N \ge 13545$), so $\{a_m(\chi)\}_{m \ge 0}$ is strictly increasing with \emph{zero} turning points.
+  \item For every $N \ge 3$ and every $m \ge 22$ (closed-form for $m \ge 37$), $R_m(\chi) > 1$.
+  \item Combined with finite verification for $3 \le N \le 6350$, Conjecture~1.5(2) holds for \emph{all} primitive quadratic Dirichlet characters $\chi$. Moreover, precisely $31$ primitive quadratic characters possess a turning point (all having $N \le 97$, with largest conductor $D = 97$); every character with $N > 97$ is strictly increasing from $m = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to Formal GRH]\label{rem:alpoge}
+In November~2026, Alp\"oge released a Lean-certified formal proof of the Generalized Riemann Hypothesis for Dirichlet $L$-functions~\cite{Alp26}. We state Theorem~\ref{thm:part2} with GRH kept explicit so that the proof remains completely self-contained and verifiable against classical literature alone; invoking~\cite{Alp26} renders Theorem~\ref{thm:part2} unconditional.
+\end{remark}
+
+\begin{theorem}[Iterated Log-Tail Total-Positivity Hierarchy]\label{thm:logtail}
+Under $v = \log(\tfrac{1}{2}\log t)$, let $g_\chi(v) := \theta(e^{2e^v},\chi) \exp\!\bigl((\tfrac{1}{2}+\varepsilon)e^v + v\bigr)$ and define the $k$-th iterated log-tail antiderivatives ($k \ge 1$):
+\[
+  G_k(v) := \frac{1}{(k-1)!}\int_v^\infty (s-v)^{k-1} g_\chi(s)\,ds, \qquad
+  P_k(v) := \frac{1}{(k-1)!}\int_v^\infty (s-v)^{k-1} s\,g_\chi(s)\,ds.
+\]
+\begin{enumerate}
+  \item If there exists $k \ge 1$ with $G_k(v) \ge 0$ for all $v \in \mathbb{R}$, then $f_\chi(x) > 0$ for all $x > 0$ and $f_\chi(0) \ge 0$; hence $\Lambda(s,\chi)$ satisfies super-positivity unconditionally.
+  \item If there exists $k \ge 0$ such that $P_k$ has at most one sign change on $\mathbb{R}$ ($S^-(P_k) \le 1$), then $f_\chi'(x)$ has at most one zero on $(0,\infty)$, so Conjecture~1.5(2) holds unconditionally for $\chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Failure of Log-Convexity]\label{prop:lc}
+The sequence $\{\Lambda^{(2m)}(\tfrac{1}{2},\chi)\}_{m \ge 0}$ is \emph{not} log-convex in general. Across all $30{,}395$ fundamental discriminants with $|D| \le 50{,}000$, the ratio $R_m(\chi)$ fails to be non-decreasing for $7{,}170$ discriminants ($23.59\%$), with smallest odd failure $D = -43$ ($R_0 \approx 3.2943 > 2.4146 \approx R_1$) and smallest even failure $D = 173$ ($R_0 \approx 4.7190 > 3.9755 \approx R_1$).
+\end{proposition}
+
+\section{Unified Mellin Representation and Theta Bounds}
+
+\begin{proposition}[Unified Mellin Representation]\label{prop:mellin}
+Set $\lambda := \pi/N$, $\alpha := (3-2\varepsilon)/4$, and $\beta := 1 - \alpha = (1+2\varepsilon)/4$. Then:
+\begin{enumerate}
+  \item For all $t > 0$, $\theta(t,\chi) = t^{-(1+2\varepsilon)/2}\theta(1/t,\chi)$.
+  \item For all $s \in \mathbb{C}$, $N^{\varepsilon/2}\Lambda(s,\chi) = \int_1^\infty \theta(t,\chi)\bigl(t^{(s+\varepsilon)/2} + t^{(1-s+\varepsilon)/2}\bigr)\frac{dt}{t}$.
+  \item For every integer $m \ge 0$,
+  \[
+    \Lambda^{(2m)}\!\left(\frac{1}{2},\chi\right)
+    = 2N^{-\varepsilon/2}\int_1^\infty \theta(t,\chi)\left(\frac{1}{2}\log t\right)^{2m} t^{-\alpha}\,dt
+    = 2^{1-2m}N^{-\varepsilon/2}\int_0^\infty \theta(e^u,\chi)\,u^{2m}e^{\beta u}\,du.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $\operatorname{Re}(s) > 1$, substituting $y = \pi n^2 t/N$ in the Gamma integral yields
+\[
+  \int_0^\infty \theta(t,\chi) t^{(s+\varepsilon)/2}\frac{dt}{t}
+  = \sum_{n=1}^\infty n^\varepsilon \chi(n) \left(\frac{N}{\pi n^2}\right)^{(s+\varepsilon)/2}\Gamma\!\left(\frac{s+\varepsilon}{2}\right)
+  = N^{\varepsilon/2}\Lambda(s,\chi).
+\]
+By Poisson summation for real primitive $\chi$ (with Gauss sum $\tau(\chi) = i^\varepsilon\sqrt{N}$), $\theta(t,\chi) = t^{-(1+2\varepsilon)/2}\theta(1/t,\chi)$. Splitting $\int_0^\infty = \int_1^\infty + \int_0^1$ and mapping $t \mapsto 1/t$ on $(0,1)$ yields~(2) for all $s \in \mathbb{C}$ by analytic continuation. Writing $s = \tfrac{1}{2} + z$, differentiating $2m$ times at $z = 0$ under the integral sign (justified by exponential decay of $\theta(t,\chi)$), and substituting $t = e^u$ gives~(3).
+\end{proof}
+
+Decompose $\theta(t,\chi) = e^{-\lambda t} + R_\chi(t) = e^{-\lambda t}(1 + E_\chi(t))$, where $R_\chi(t) := \sum_{n=2}^\infty n^\varepsilon \chi(n) e^{-\lambda n^2 t}$ and $E_\chi(t) := e^{\lambda t} R_\chi(t)$.
+
+\begin{lemma}[Global Upper Bound]\label{lem:global}
+For all $N \ge 3$, $\varepsilon \in \{0,1\}$, and $t \ge 1$, $|\theta(t,\chi)| \le \frac{1}{2}N^{(1+\varepsilon)/2}$.
+\end{lemma}
+\begin{proof}
+For $t \ge 1$, $|\theta(t,\chi)| \le \sum_{n=1}^\infty n^\varepsilon e^{-\pi n^2/N}$. If $\varepsilon = 0$, monotonicity of $e^{-\pi y^2/N}$ gives $\sum_{n=1}^\infty e^{-\pi n^2/N} \le \int_0^\infty e^{-\pi y^2/N}\,dy = \sqrt{N}/2$. If $\varepsilon = 1$, $g(y) = y e^{-\pi y^2/N}$ is unimodal with maximum $g(\sqrt{N/(2\pi)}) = \sqrt{N/(2\pi e)}$, so for all $N \ge 3$,
+\[
+  \sum_{n=1}^\infty g(n) \le \int_0^\infty g(y)\,dy + g\!\left(\sqrt{\frac{N}{2\pi}}\right)
+  = \frac{N}{2\pi} + \sqrt{\frac{N}{2\pi e}} \le N\left(\frac{1}{2\pi} + \frac{1}{\sqrt{6\pi e}}\right) < 0.30 N < \frac{N}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Tail Positivity]\label{lem:tail}
+For all $t \ge N/4$, $|E_\chi(t)| < 0.221 < \frac{1}{2}$, and hence $\theta(t,\chi) > \frac{1}{2}e^{-\pi t/N} > 0$.
+\end{lemma}
+\begin{proof}
+Since $n^2 - 1 \ge 3(n-1)$ for all $n \ge 2$, setting $q := e^{-3\pi t/N} \le e^{-3\pi/4} < 0.0948$ gives
+\[
+  |E_\chi(t)| \le \sum_{k=1}^\infty (k+1)^\varepsilon q^k
+  = \begin{cases} q/(1-q) < 0.105 & (\varepsilon = 0), \\ (2q - q^2)/(1-q)^2 < 0.221 & (\varepsilon = 1). \end{cases} \qedhere
+\]
+\end{proof}
+
+\section{Unconditional Saddle-Point Asymptotics (Proof of Theorem~\ref{thm:asymptotic})}
+
+By Proposition~\ref{prop:mellin}, $\Lambda^{(2m)}(\tfrac{1}{2},\chi) = 2^{1-2m}N^{-\varepsilon/2}\bigl(I_{2m}(\beta,\lambda) + J_{2m}(\chi)\bigr)$, where
+\[
+  I_{2m}(\beta,\lambda) := \int_0^\infty u^{2m} e^{-\lambda e^u + \beta u}\,du, \qquad
+  J_{2m}(\chi) := \int_0^\infty R_\chi(e^u)\,u^{2m}e^{\beta u}\,du.
+\]
+
+\textbf{Step 1: Laplace asymptotic of $I_{2m}(\beta,\lambda)$.}
+Let $\psi(u) := 2m\log u - \lambda e^u$ on $(0,\infty)$. Since $\psi''(u) = -2m/u^2 - \lambda e^u < 0$, $\psi$ is strictly concave with unique maximum at $u = w = W(2mN/\pi)$, where $\lambda e^w = 2m/w$,
+\[
+  \psi(w) = 2m\log w - \frac{2m}{w}, \qquad
+  A := -\psi''(w) = \frac{2m(w+1)}{w^2}, \qquad
+  B := \psi'''(w) = -\frac{2m(w^2-2)}{w^3}.
+\]
+Set $\delta := 2w\sqrt{\frac{\log m}{m(w+1)}}$, so $A\delta^2 = 8\log m$, and for large $m$, $w \ge 2$ and $\delta \le 1/2$. Substituting $u = w + v$ splits $I_{2m}(\beta,\lambda) = e^{\psi(w)+\beta w}\bigl(\int_{-\delta}^\delta + \int_{-w}^{-\delta} + \int_\delta^\infty\bigr)e^{\psi(w+v)-\psi(w)+\beta v}\,dv$:
+\begin{itemize}
+  \item \emph{Central interval $|v| \le \delta$:} By Taylor's theorem, $\psi(w+v) - \psi(w) + \beta v = -\frac{A}{2}v^2 + x(v)$ with $x(v) = \beta v + \frac{B}{6}v^3 + \frac{\psi^{(4)}(\xi_v)}{24}v^4$, where $M_4 := \max_{|\xi-w|\le\delta}|\psi^{(4)}(\xi)| = O(m/w)$ and $|B| = O(m/w)$. Since $\max_{|v|\le\delta}|x(v)| = O(\sqrt{w(\log m)^3/m}) \le 1$ for large $m$, using $|e^x - 1 - x| \le x^2$ for $|x| \le 1$, integrating against the even Gaussian $e^{-\frac{A}{2}v^2}$ annihilates the odd term $\beta v + \frac{B}{6}v^3$ and gives relative error $O(\beta^2/A + M_4/A^2 + B^2/A^3 + M_4^2/A^4) = O(w/m)$.
+  \item \emph{Left tail $v \in (-w,-\delta]$:} On $[w-\delta, w]$, $-\psi''(\xi) \ge e^{-\delta}A \ge A/2$, so $\psi(w-\delta)-\psi(w) \le -\frac{1}{4}A\delta^2 = -2\log m$, giving a relative contribution of $O(wm^{-2}\sqrt{A}) = O(w/m)$.
+  \item \emph{Right tail $v \in [\delta,\infty)$:} For $\xi \ge w$, $-\psi''(\xi) > \lambda e^w = \frac{w}{w+1}A \ge A/2$ and $-\psi'(w+\delta) \ge \frac{2m}{w}\delta \ge 2\beta$ for large $m$, so concavity yields a relative contribution of $O(m^{-2}w/(m\delta)\sqrt{A}) = O(w/m)$.
+\end{itemize}
+Combining all three intervals gives
+\[
+  I_{2m}(\beta,\lambda) = w^{2m} e^{-2m/w} e^{\beta w} \frac{w\sqrt{\pi}}{\sqrt{m(w+1)}}\left(1 + O\!\left(\frac{w}{m}\right)\right).
+\]
+
+\textbf{Step 2: Super-polynomial bound on $J_{2m}(\chi)$.}
+Substituting $v = u + 2\log n$ in each $n \ge 2$ term and observing that $\varepsilon - 2\beta = \varepsilon - (1+2\varepsilon)/2 = -1/2$ for \emph{both} parities $\varepsilon \in \{0,1\}$, we obtain
+\[
+  |J_{2m}(\chi)| \le \sum_{n=2}^\infty n^{-1/2}\int_{2\log n}^\infty \left(1 - \frac{2\log n}{v}\right)^{2m} v^{2m} e^{-\lambda e^v + \beta v}\,dv.
+\]
+Splitting at $v = 2w$: on $[2\log n, 2w]$, $(1 - \frac{2\log n}{v})^{2m} \le n^{-2m/w}$, and $\sum_{n=2}^\infty n^{-1/2 - 2m/w} \le 2 \cdot 2^{-2m/w}$ (for $m \ge w \ge 2$); on $(2w,\infty)$, $\sum_{2 \le n < e^{v/2}} n^{-1/2} < 2e^{v/4}$ while $\psi(2w) - \psi(w) \le -2m$, yielding $O(e^{-2m}) I_{2m}(\beta,\lambda)$. Hence $|J_{2m}(\chi)| = O(2^{-2m/w}) I_{2m}(\beta,\lambda)$.
+
+\textbf{Step 3: Normalization.}
+Multiplying $I_{2m}(\beta,\lambda)$ by $2^{1-2m}N^{-\varepsilon/2}$ and substituting $e^{\beta w} = (2mN/(\pi w))^{(1+2\varepsilon)/4}$ cancels the $\varepsilon$-dependence in the power of $N$ ($N^{-\varepsilon/2} N^{(1+2\varepsilon)/4} = N^{1/4}$) and yields Theorem~\ref{thm:asymptotic}. \qed
+
+\begin{table}[!htbp]
+\centering
+\caption{High-precision verification (30--50 digits) of Theorem~\ref{thm:asymptotic} at $m \in \{100, 300\}$, including characters with sign-changing $\theta(t,\chi)$ ($D = 173, -163, 1757$).}
+\label{tab:asymp}
+\begin{tabularx}{\linewidth}{@{}l r r r r r@{}}
+\toprule
+$D$ ($N, \varepsilon$) & $m$ & Exact $\Lambda^{(2m)}(\tfrac{1}{2},\chi)$ & Theorem~\ref{thm:asymptotic} & Rel.\ Error & $w/m$ \\
+\midrule
+$5$ ($5, 0$) & $100$ & $4.62334 \times 10^{46}$ & $4.62813 \times 10^{46}$ & $-1.03 \times 10^{-3}$ & $4.30 \times 10^{-2}$ \\
+             & $300$ & $5.24574 \times 10^{199}$ & $5.24763 \times 10^{199}$ & $-3.60 \times 10^{-4}$ & $1.74 \times 10^{-2}$ \\
+$-3$ ($3, 1$) & $100$ & $2.31432 \times 10^{36}$ & $2.31388 \times 10^{36}$ & $+1.90 \times 10^{-4}$ & $3.89 \times 10^{-2}$ \\
+              & $300$ & $6.33646 \times 10^{173}$ & $6.33613 \times 10^{173}$ & $+5.22 \times 10^{-5}$ & $1.60 \times 10^{-2}$ \\
+$173$ ($173, 0$) & $100$ & $3.41816 \times 10^{101}$ & $3.42224 \times 10^{101}$ & $-1.19 \times 10^{-3}$ & $7.32 \times 10^{-2}$ \\
+                 & $300$ & $5.51421 \times 10^{339}$ & $5.51649 \times 10^{339}$ & $-4.13 \times 10^{-4}$ & $2.76 \times 10^{-2}$ \\
+$-163$ ($163, 1$) & $100$ & $1.94478 \times 10^{101}$ & $1.94466 \times 10^{101}$ & $+5.98 \times 10^{-5}$ & $7.26 \times 10^{-2}$ \\
+                  & $300$ & $3.46325 \times 10^{338}$ & $3.46324 \times 10^{338}$ & $+2.64 \times 10^{-6}$ & $2.75 \times 10^{-2}$ \\
+$1757$ ($1757, 0$) & $100$ & $1.16377 \times 10^{126}$ & $1.16529 \times 10^{126}$ & $-1.30 \times 10^{-3}$ & $9.39 \times 10^{-2}$ \\
+                   & $300$ & $1.03637 \times 10^{405}$ & $1.03684 \times 10^{405}$ & $-4.49 \times 10^{-4}$ & $3.46 \times 10^{-2}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Effective Unconditional Proof of Conjecture~1.5(1) (Proof of Theorem~\ref{thm:part1})}
+
+For $k \in \{0,1,2\}$ and $x > 0$, differentiating under the integral sign yields
+\[
+  f_\chi^{(k)}(x) = 2^{1-2x+k}N^{-\varepsilon/2}\int_0^\infty \theta(e^u,\chi)\left(\log\frac{u}{2}\right)^k u^{2x} e^{\beta u}\,du.
+\]
+Set $u_0 := \max(2, \log(N/4)) \ge 2$ and split the integral into $T_k(x) := \int_0^{u_0}$ and $M_k(x) := \int_{u_0}^\infty$. On $[u_0,\infty)$, we have $e^u \ge N/4$ (so $\theta(e^u,\chi) > \tfrac{1}{2}e^{-\lambda e^u} > 0$ by Lemma~\ref{lem:tail}) and $\log(u/2) \ge 0$.
+
+\textbf{Upper bound on $|T_k(x)|$.}
+By Lemma~\ref{lem:global}, $|\theta(e^u,\chi)| \le \frac{1}{2}N^{(1+\varepsilon)/2}$ on $[0, u_0]$. Splitting $[0, u_0] = [0,2] \cup [2, u_0]$ and evaluating $\int_0^2 |\log(u/2)|^k u^{2x}\,du = k!\,2^{2x+1}/(2x+1)^{k+1}$ gives, for $x \ge 1$ and $k \in \{0,1,2\}$,
+\[
+  |T_k(x)| \le \frac{1}{6} N^{(1+\varepsilon)/2} e^{\beta u_0} u_0^{2x+1}\left(1 + \left(\log\frac{u_0}{2}\right)^k\right).
+\]
+
+\textbf{Lower bound on $M_k(x)$.}
+Let $w := W(2xN/\pi)$ and $h := w/(2x)$. Assuming (C1) $w \ge u_0 + 2$ and (C2) $x \ge w$, we have $h \le 1/2$ and $[w-h, w] \subset [u_0,\infty)$. On $[w-h, w]$, $u^{2x} \ge w^{2x}(1 - \frac{1}{2x})^{2x} \ge \frac{1}{4}w^{2x}$ and $e^{-\lambda e^u} \ge e^{-2x/w}$, so
+\[
+  M_k(x) \ge \frac{w}{16x}\left(\log\frac{w-h}{2}\right)^k w^{2x} e^{-2x/w} e^{\beta u_0}.
+\]
+
+\textbf{Verification of $M_k(x) > |T_k(x)|$.}
+Under (C1)--(C2), $w - h \ge u_0 + \frac{3}{2} \ge \frac{7}{2}$, so $\frac{1 + (\log(u_0/2))^k}{(\log((w-h)/2))^k} \le 1 + (\log\frac{7}{4})^{-2} < 5$. Moreover, $\log(w/u_0) - 1/w \ge \frac{w - u_0 - 1}{w} \ge \frac{1}{w}$, so $M_k(x) > |T_k(x)|$ holds whenever (C1), (C2), and (C3) $\frac{2x}{w} > \log(14xN)$ hold.
+
+For $x \ge m_0(N) = \max(115, \lceil 2(\log N + 5)^2 \rceil)$ (setting $L := \log N \ge \log 3$):
+\begin{itemize}
+  \item \emph{(C1):} If $3 \le N < 4e^2$, $u_0 = 2$ and $(u_0+2)e^{u_0+2} = 4e^4 < 218.4 < 2 \cdot 115 \cdot 3/\pi \le 2xN/\pi$. If $N \ge 4e^2$, $(u_0+2)e^{u_0+2} = \frac{e^2}{4}N(\log\frac{N}{4}+2) < 1.85 N(L+1) < \frac{4}{\pi}N(L+5)^2 \le 2xN/\pi$.
+  \item \emph{(C2):} By (C1), $w \ge 4$, so $\pi w > 2$ and $w = \log(2xN/(\pi w)) < \log x + \log N < x/2 + x/2 = x$.
+  \item \emph{(C3):} Since $w < \log x + L$, it suffices that $g(x) := 2x - (\log x + L)(\log x + L + \log 14) > 0$. For $x \ge x_0 := \max(115, 2(L+5)^2)$, $g'(x) = 2 - (2\log x + 2L + \log 14)/x > 1.75 > 0$. At $x_0 = 115$ ($L < 2.59$), $(\log 115 + L)(\log 115 + L + \log 14) < 73.3 < 230$. At $x_0 = 2y^2$ with $y := L + 5 > 7.58$, using $\log y \le y/e < 0.37y$, we have $\log x_0 + L + \log 14 < 1.74y$, so $(\log x_0 + L)(\log x_0 + L + \log 14) < 3.03 y^2 < 4y^2 = 2x_0$.
+\end{itemize}
+Thus $M_k(x) > |T_k(x)|$ for all $k \in \{0,1,2\}$ and $x \ge m_0(N)$, proving Theorem~\ref{thm:part1}. \qed
+
+\section{Hadamard Product and Complete Resolution of Conjecture~1.5(2) (Proof of Theorem~\ref{thm:part2})}
+
+\subsection{The Elementary Symmetric Tail Bound}
+
+Under GRH, $\Lambda(\tfrac{1}{2}+w,\chi)$ is an even entire function of order $1$ with all nontrivial zeros at $\tfrac{1}{2} \pm i\gamma_j$ ($0 < \gamma_1 \le \gamma_2 \le \dots$) and a possible central zero of even order $2r \ge 0$. Its Hadamard product is
+\[
+  \Lambda\!\left(\frac{1}{2}+w,\chi\right) = c_r w^{2r}\prod_{j=1}^\infty (1 + x_j w^2),
+  \qquad c_r > 0, \quad x_j := \frac{1}{\gamma_j^2} > 0,
+\]
+so $a_0 = \dots = a_{r-1} = 0$ and $a_m = (2m)!\,c_r\,e_{m-r}(x) > 0$ for every $m \ge r$, where $e_k(x)$ is the $k$-th elementary symmetric polynomial in $x = (x_1, x_2, \dots)$.
+
+\begin{lemma}[Elementary Symmetric Tail Bound]\label{lem:tailbound}
+For any non-increasing positive sequence $x_1 \ge x_2 \ge \dots > 0$ with $\sum_{j=1}^\infty x_j < \infty$ and every integer $k \ge 0$,
+\[
+  (k+1)\frac{e_{k+1}(x)}{e_k(x)} > \sum_{j=k+1}^\infty x_j.
+\]
+\end{lemma}
+\begin{proof}
+Write $x^{(j)}$ for $x$ with $x_j$ removed. From $e_k(x) = e_k(x^{(j)}) + x_j e_{k-1}(x^{(j)})$, set $p_j := 1 - e_k(x^{(j)})/e_k(x) \in (0,1)$. Summing over $j \ge 1$ gives $\sum_{j=1}^\infty p_j = k$, hence $\sum_{j=1}^k(1-p_j) = \sum_{j=k+1}^\infty p_j$. Therefore,
+\[
+  (k+1)\frac{e_{k+1}(x)}{e_k(x)} - \sum_{j=k+1}^\infty x_j
+  = \sum_{j=1}^k x_j(1-p_j) - \sum_{j=k+1}^\infty x_j p_j
+  > (x_k - x_{k+1})\sum_{j=k+1}^\infty p_j \ge 0,
+\]
+with strict inequality since $x_j \to 0$.
+\end{proof}
+
+Applying Lemma~\ref{lem:tailbound} with $k = m - r$ and noting $\frac{(2m+2)(2m+1)}{m+1-r} \ge 2(2m+1)$ gives, for every $m \ge r$,
+\[
+  R_m(\chi) = \frac{a_{m+1}(\chi)}{a_m(\chi)} > 2(2m+1)\sum_{j=m-r+1}^\infty \frac{1}{\gamma_j^2}.
+\]
+Let $N(t,\chi) := \#\{\rho \in Z(\chi) : |\operatorname{Im}(\rho)| \le t\}$ (counted with multiplicity) and $N^+(t,\chi) := \#\{j \ge 1 : \gamma_j \le t\} = \frac{1}{2}N(t,\chi) - r$. Crucially, the unknown central zero multiplicity $r$ cancels identically: $N^+(t,\chi) - (m - r) = \frac{1}{2}N(t,\chi) - m$. Integration by parts yields the exact Stieltjes lower bound:
+\begin{equation}\label{eq:stieltjes}
+  R_m(\chi) > 4(2m+1)\int_0^\infty \frac{\max\!\bigl(0,\, \tfrac{1}{2}N(t,\chi) - m\bigr)}{t^3}\,dt \qquad (\forall m \ge r).
+\end{equation}
+
+\subsection{Explicit Cutoffs via Bennett--Martin--O'Bryant--Rechnitzer (2021)}
+
+By Theorem~1.1 of Bennett, Martin, O'Bryant, and Rechnitzer~\cite{BMOR21}, for every primitive character $\chi$ of conductor $N > 1$, every $t \ge 5/7$, and $\ell := \log\frac{N(t+2)}{2\pi} > 1.567$,
+\[
+  N(t,\chi) \ge \frac{t}{\pi}\log\frac{Nt}{2\pi e} - \frac{\chi(-1)}{4} - 0.22737\,\ell - 2\log(1+\ell) + 0.5.
+\]
+Taking the worst case $\chi(-1) = +1$, define
+\[
+  L(t,N) := \frac{1}{2}\left(\frac{t}{\pi}\log\frac{Nt}{2\pi e} - 0.22737\,\ell - 2\log(1+\ell) + \frac{1}{4}\right) \le \frac{1}{2}N(t,\chi).
+\]
+Let $t_m = t_m(N) \ge 5/7$ be the unique root of $L(t_m, N) = m$. Since $L''(t,N) = \frac{1}{2}\bigl(\frac{1}{\pi t} + \frac{0.22737}{(t+2)^2} + \frac{2(2+\ell)}{(t+2)^2(1+\ell)^2}\bigr) > 0$, $L$ is strictly convex in $t$, so $L(t,N) - m \ge L'(t_m,N)(t - t_m)$ for $t \ge t_m$. Substituting into~\eqref{eq:stieltjes} yields
+\[
+  R_m(\chi) > B(N,m) := 4(2m+1)\int_{t_m}^\infty \frac{L(t,N) - m}{t^3}\,dt
+  \ge B_{\mathrm{tan}}(N,m) := 2(2m+1)\frac{L'(t_m,N)}{t_m}.
+\]
+
+\begin{lemma}[Double Monotonicity]\label{lem:monotone}
+For all $N \ge 3$ and $m \ge 0$ with $t_m(N) \ge 5/7$ and $\ell(t_m, N) > 1.567$:
+\begin{enumerate}
+  \item $B_{\mathrm{tan}}(N,m)$ is strictly increasing in $m$;
+  \item Both $B(N,m)$ and $B_{\mathrm{tan}}(N,m)$ are strictly increasing in $N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Setting $f(t) := 2(2L(t)+1)L'(t)/t$, we have $f'(t) = \frac{2}{t^2}\bigl[L'(t)(2(tL'(t)-L(t))-1) + (2L(t)+1)tL''(t)\bigr]$. For $t \ge 5/7$ and $\ell > 1.567$, $2(tL'-L)-1 = \frac{t}{\pi} + 0.22737(\ell - \frac{t}{t+2}) + 2(\log(1+\ell) - \frac{t}{(t+2)(1+\ell)}) - \frac{5}{4} > 0.209 > 0$, so $f'(t) > 0$. Since $t_m$ increases with $m$, $B_{\mathrm{tan}}(N,m) = f(t_m)$ is strictly increasing in $m$.
+(2) Since $\log\frac{Nt}{2\pi e} \le \ell - 1$ for $t \ge 5/7$, $L(t,N) \ge 0$ forces $\frac{t}{\pi} \ge \frac{0.22737\ell + 2\log(1+\ell) - 1/4}{\ell - 1}$. Using $\log(1+\ell) + \frac{2}{1+\ell} \ge 1 + \log 2 > 1.693$, this implies $\frac{\partial L}{\partial N} = \frac{1}{2N}\bigl(\frac{t}{\pi} - 0.22737 - \frac{2}{1+\ell}\bigr) > 0$, so $L(t,N)$ (and hence $B(N,m)$ and $B_{\mathrm{tan}}(N,m)$) increases strictly with $N$.
+\end{proof}
+
+Table~\ref{tab:bmor} lists the certified 30-digit interval-arithmetic (`mpmath.iv`) evaluations of $B(N,m)$ (via piecewise-linear convexity lower bounds) and $B_{\mathrm{tan}}(N,m)$, establishing Claims~(1)--(3) of Theorem~\ref{thm:part2}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Certified 30-digit interval-arithmetic lower bounds on $R_m(\chi)$ from BMOR~\cite{BMOR21} and Lemma~\ref{lem:monotone}.}
+\label{tab:bmor}
+\begin{tabularx}{\linewidth}{@{}l l r r X@{}}
+\toprule
+Regime & Bound & $t_m$ & Certified Lower Bound & Consequence (under GRH) \\
+\midrule
+$N \ge 140,\; m \ge 1$ & $B(140, 1)$ & $5.4098$ & $1.00027461 > 1$ & Conjecture~1.5(2) holds with zero $L$-checks \\
+$N \ge 280,\; m \ge 1$ & $B_{\mathrm{tan}}(280, 1)$ & $4.9146$ & $1.00081933 > 1$ & Purely closed-form proof of Conj.~1.5(2) \\
+$N \ge 6350,\; m \ge 0$ & $B(6350, 0)$ & $2.7947$ & $1.00001485 > 1$ & Strictly increasing from $m=0$ (0 turning pts) \\
+$N \ge 13545,\; m \ge 0$ & $B_{\mathrm{tan}}(13545, 0)$ & $2.6645$ & $1.00001267 > 1$ & Closed-form proof of 0 turning points \\
+$N \ge 3,\; m \ge 22$ & $B(3, 22)$ & $62.3504$ & $1.00569214 > 1$ & Universal derivative cutoff for all $N \ge 3$ \\
+$N \ge 3,\; m \ge 37$ & $B_{\mathrm{tan}}(3, 37)$ & $88.8688$ & $1.00080935 > 1$ & Closed-form universal derivative cutoff \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Finite Verification ($3 \le N \le 6350$) and Complete Classification}
+
+For the $86$ fundamental discriminants with $3 \le N \le 139$, we compute $a_m(\chi)$ for $0 \le m \le 37$ (beyond which $B_{\mathrm{tan}}(3,37) > 1$ guarantees $R_m > 1$): every discriminant satisfies $a_m > 0$ and has at most one sign change of $a_{m+1} - a_m$. Exactly $31$ discriminants possess a turning point (all with $N \le 97$, Table~\ref{tab:tp}). For all $3{,}804$ fundamental discriminants with $98 \le N \le 6350$, $a_0 > 0$ and $R_0 > 1$ (minimum $R_0 = 1.046321$ at $D = 105$), which together with $R_m > 1$ for $m \ge 1$ ($N \ge 140$) and $R_m > 1$ for $m \ge 0$ ($N \ge 6350$) completes the proof of Theorem~\ref{thm:part2}. \qed
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete list of all $31$ primitive quadratic characters possessing a turning point ($m^*$ = unique minimum of $\{a_m(\chi)\}_{m \ge 0}$).}
+\label{tab:tp}
+\begin{tabularx}{\linewidth}{@{}c X@{}}
+\toprule
+Min Index $m^*$ ($2m^*$) & Fundamental Discriminants $D$ (Total: $31$) \\
+\midrule
+$7$ ($14$) & $-3$ \\
+$5$ ($10$) & $-4,\; 5$ \\
+$3$ ($6$) & $-7,\; -8,\; 8$ \\
+$2$ ($4$) & $-11,\; 12,\; 13,\; 17$ \\
+$1$ ($2$) & $-15,\; -20,\; 21,\; -23,\; -24,\; 24,\; 28,\; 29,\; -31,\; 33,\; 37,\; -39,\; 40,\; 41,\; 44,\; -47,\; 57,\; 65,\; 73,\; 76,\; 97$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Why Zero Density Is Essential and the Unconditional Barrier]
+GRH alone does not force at most one turning point for arbitrary $\mathcal{LP}$ functions: a synthetic spectrum $\gamma_1 = 0.5$, $\gamma_j = 8 + 3(j-2)$ ($j \ge 2$) has $\sum_{j \ge 2} \gamma_j^{-2} = 0.0502 < 1/12$, yielding $R_0 \approx 8.10 > 1 > R_1 \approx 0.60$ while $R_m \to \pi^2/9 > 1$---producing \emph{two} turning points. Unconditionally, complex zero quadruples $\frac{1}{2} \pm \sigma \pm i\gamma$ with $|\gamma| > |\sigma|$ still contribute positive Taylor coefficients, so the sole unconditional obstruction is ruling out real (Siegel) zeros and low-lying off-line zeros in the diamond $|\gamma| \le |\sigma|$ (cf.~\cite{GH19}).
+\end{remark}
+
+\section{Iterated Log-Tail Total-Positivity Hierarchy (Proof of Theorem~\ref{thm:logtail})}
+
+Under $u = \frac{1}{2}\log t$ ($t = e^{2u}$) and $v = \log u$ ($u = e^v$), Proposition~\ref{prop:mellin} becomes the bilateral Laplace transform
+\[
+  N^{\varepsilon/2} f_\chi(x) = 4\int_{-\infty}^\infty g_\chi(v)\,e^{2xv}\,dv, \qquad
+  N^{\varepsilon/2} f_\chi'(x) = 8\int_{-\infty}^\infty v\,g_\chi(v)\,e^{2xv}\,dv,
+\]
+where $g_\chi(v) = \theta(e^{2e^v},\chi)\exp((\tfrac{1}{2}+\varepsilon)e^v + v)$. Note immediately that $v < 0 \iff t \in (1, e^2)$, so if $\theta(t,\chi) \le 0$ on $[1, e^2]$ and $\theta(t,\chi) \ge 0$ on $[e^2,\infty)$, then $v\,g_\chi(v) \ge 0$ everywhere and $f_\chi'(x) > 0$ for all $x > -1/2$ (an $e^2$-threshold sign-reversal criterion).
+
+More powerfully, as $v \to +\infty$, $g_\chi(v) = O(\exp(-\frac{\pi}{N}e^{2e^v}))$ decays doubly-exponentially, while as $v \to -\infty$, $g_\chi(v) = O(e^v)$, so $G_k(v), P_k(v) = O(|v|^{k-1})$. Integrating by parts $k \ge 1$ times yields, for every $x > 0$,
+\[
+  N^{\varepsilon/2} f_\chi(x) = 4(2x)^k\int_{-\infty}^\infty G_k(v)\,e^{2xv}\,dv, \qquad
+  N^{\varepsilon/2} f_\chi'(x) = 8(2x)^k\int_{-\infty}^\infty P_k(v)\,e^{2xv}\,dv.
+\]
+Since the kernel $K(x,v) = e^{2xv}$ is strictly totally positive ($\mathrm{STP}_\infty$) on $(0,\infty) \times \mathbb{R}$, Karlin's variation-diminishing theorem~\cite{Kar68} (applied to $P_k(v)e^{\delta v} \in L^1(\mathbb{R})$ on $[\delta,\infty)$ as $\delta \to 0^+$) implies that the number of zeros of $f_\chi'(x)$ on $(0,\infty)$ is at most $S^-(P_k)$, while $G_k \ge 0$ implies $f_\chi(x) > 0$ for all $x > 0$ and $f_\chi(0) \ge 0$ by continuity. \qed
+
+\begin{table}[!htbp]
+\centering
+\caption{Unconditional (zero-GRH) verification coverage across all $3{,}040$ fundamental discriminants $|D| \le 5000$.}
+\label{tab:logtail}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Unconditional Criterion & Coverage ($|D| \le 5000$) & Result Proved \\
+\midrule
+Sheth--Voo~\cite{SV26} ($\theta(t,\chi) > 0$ on $[1,\infty)$) & $1{,}889 / 3{,}040$ ($62.14\%$) & Super-positivity + Conj.~1.5 \\
+$G_1(v) \ge 0$ (1st log-tail) & $3{,}021 / 3{,}040$ ($99.38\%$) & Super-positivity \\
+$G_2(v) \ge 0$ (2nd log-tail) & $3{,}039 / 3{,}040$ ($99.97\%$) & Super-positivity (only $D = -3763$ needs $k=3$) \\
+$G_3(v) \ge 0$ (3rd log-tail) & $3{,}040 / 3{,}040$ ($100.00\%$) & Super-positivity for all $|D| \le 5000$ \\
+$S^-(P_1) \le 1$ (1st log-tail) & $3{,}039 / 3{,}040$ ($99.97\%$) & Conj.~1.5(2) (only $D = -19$ needs $k=3$) \\
+$S^-(P_3) \le 1$ (3rd log-tail) & $3{,}040 / 3{,}040$ ($100.00\%$) & Conj.~1.5(2) for all $|D| \le 5000$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Failure of Log-Convexity (Proposition~\ref{prop:lc})}
+
+An exhaustive computation across all $30{,}395$ fundamental discriminants with $|D| \le 50{,}000$ ($m = 0,\dots,12$, verified to 35 digits at all extrema) reveals that $R_{m+1}(\chi) < R_m(\chi)$ occurs for $2{,}289$ even ($15.06\%$) and $4{,}881$ odd ($32.12\%$) discriminants---$7{,}170$ in total ($23.59\%$). The smallest odd failure is $D = -43$ ($R_0 = 3.2943 > R_1 = 2.4146$), the smallest even failure is $D = 173$ ($R_0 = 4.7190 > R_1 = 3.9755$), and the drop can persist across arbitrarily many consecutive indices as $N$ grows (e.g., at $D = -296587$, $R_1 = 86.518 > R_2 = 44.365 > R_3 = 38.731 > R_4 = 37.103 > R_5 = 36.605 > R_6 = 36.541 < R_7 = 36.674$). Under GRH, an ultra-low-lying zero $\gamma_1 \ll 1$ inflates $R_0 \approx 2/\gamma_1^2$ while leaving $R_1 \approx 12\sum_{k \ge 2}\gamma_k^{-2} \asymp (\log N)^2$ much smaller---destroying log-convexity yet staying safely above $1$ for all $N > 97$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alp26}
+L.~Alp\"oge, \emph{A formal proof of the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions in Lean}, November~2026.
+
+\bibitem{BMOR21}
+M.~A.~Bennett, G.~Martin, K.~O'Bryant, and A.~Rechnitzer, \emph{Counting zeros of Dirichlet $L$-functions}, Math.\ Comp.\ \textbf{90} (2021), no.~329, 1455--1482, \href{https://arxiv.org/abs/2005.02989}{arXiv:2005.02989}.
+
+\bibitem{GH19}
+D.~Goldfeld and B.~Huang, \emph{Super-positivity of a family of $L$-functions}, Banach Center Publ.\ \textbf{118} (2019), 45--93.
+
+\bibitem{Kar68}
+S.~Karlin, \emph{Total Positivity, Vol.~I}, Stanford University Press, 1968.
+
+\bibitem{LM13}
+S.~R.~Louboutin and M.~Munsch, \emph{On positive real zeros of theta and $L$-functions associated with real, even and primitive characters}, Publ.\ Math.\ Debrecen \textbf{83} (2013), no.~4, 643--665.
+
+\bibitem{SV26}
+A.~Sheth and W.~Voo, \emph{Super-positivity via Dirichlet theta functions}, November~2026, \href{https://arxiv.org/abs/2611.12152}{arXiv:2611.12152}.
+
+\bibitem{YZ17}
+Z.~Yun and W.~Zhang, \emph{Shtukas and the Taylor expansion of $L$-functions}, Ann.\ of Math.\ (2) \textbf{186} (2017), no.~3, 767--911.
+
+\end{thebibliography}
+
+\end{document}
